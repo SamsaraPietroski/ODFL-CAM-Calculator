@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connected Maintenance Business Value Calculator - ODFL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0369ea;--navy:#00263e;--green:#00B140;--text:#333;--text-light:#666;--border:#e5e7eb;--bg:#fff;--bg-light:#f7f9fc;--shadow-panel:0 4px 24px rgba(0,0,0,0.08);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--navy);line-height:1.5;background:var(--bg);-webkit-font-smoothing:antialiased;}
+.container{margin:0 auto;padding:0 22px;width:100%;max-width:1080px;}
+.wrapper--header{padding:36px 0 28px;border-bottom:1px solid var(--border);}
+.odfl-badge{display:inline-flex;align-items:center;gap:6px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600;color:#0369a1;margin-bottom:14px;}
+.wrapper--header h1{font-size:30px;font-weight:500;line-height:1.2;margin-bottom:8px;}
+.wrapper--header h1 strong{color:var(--blue);font-weight:500;}
+.wrapper--header .p--subtitle{font-size:13px;color:var(--text-light);max-width:680px;}
+.wrapper--main{padding-top:24px;}
+.flex-row{display:flex;flex-wrap:wrap;align-items:flex-start;margin:0 -16px;}
+.col-left{flex:0 0 58.333%;max-width:58.333%;padding:0 16px;}
+.col-right{flex:0 0 41.667%;max-width:41.667%;padding:0 16px 0 32px;}
+@media(max-width:999px){.col-left,.col-right{flex:0 0 100%;max-width:100%;padding:0 8px;margin-bottom:24px;}}
+.section-collapsible{background:#f9fafb;padding:0 16px;margin-top:20px;border-radius:8px;border:1px solid var(--border);}
+.section-toggle{display:flex;align-items:flex-start;justify-content:space-between;width:100%;background:none;border:none;padding:18px 0;cursor:pointer;text-align:left;font-family:inherit;border-top:1px solid var(--border);}
+.section-toggle:first-child,.section-collapsible .section-toggle{border-top:none;}
+.section-toggle h3{font-size:18px;font-weight:600;color:var(--navy);margin-bottom:2px;}
+.section-toggle .toggle-desc{font-size:12px;color:var(--text-light);margin-top:3px;line-height:1.4;}
+.toggle-icon{flex-shrink:0;margin-top:6px;margin-left:16px;width:14px;height:9px;transition:transform 0.3s ease;}
+.section-toggle.expanded .toggle-icon{transform:rotate(180deg);}
+.section-body{max-height:0;overflow:hidden;transition:max-height 0.4s ease-in-out;}
+.section-toggle.expanded + .section-body{max-height:12000px;overflow:visible;}
+.section-collapsible .section-toggle.expanded + .section-body{padding-bottom:20px;}
+h5.group-title{font-size:12px;font-weight:700;color:var(--blue);margin-bottom:10px;margin-top:20px;letter-spacing:0.04em;text-transform:uppercase;}
+h5.group-title:first-child{margin-top:4px;}
+.input-row-field{margin-bottom:13px;}
+.input-row-field label{display:block;font-size:13px;color:var(--navy);margin-bottom:4px;font-weight:500;}
+.input-row-field .input-wrap{position:relative;width:100%;}
+.input-row-field input[type="text"]{width:100%;border:2px solid #d1d5db;border-radius:4px;padding:8px 30px 8px 10px;font-size:14px;font-weight:500;color:var(--navy);font-family:inherit;outline:none;transition:border-color 0.15s;}
+.input-row-field input:focus,.input-row-field select:focus{border-color:var(--blue);}
+.input-row-field select{width:100%;border:2px solid #d1d5db;border-radius:4px;padding:8px 10px;font-size:14px;background:#fff;color:var(--text);cursor:pointer;font-family:inherit;outline:none;}
+.input-row-field.has-value .input-wrap::after{content:'';position:absolute;right:9px;top:50%;transform:translateY(-50%);width:15px;height:15px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%2310B981'%3E%3Cpath fill-rule='evenodd' d='M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z' clip-rule='evenodd'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none;}
+.input-row-field .input-hint{font-size:11px;color:var(--text-light);margin-top:3px;line-height:1.4;}
+.input-row-field .input-hint.odfl{color:#0369a1;font-weight:500;}
+.input-grid-2col{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;}
+.odfl-note{background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:10px 14px;font-size:12px;color:#92400e;line-height:1.5;margin:12px 0;}
+.tbd-note{background:#f5f3ff;border:1px solid #ddd6fe;border-radius:6px;padding:8px 12px;font-size:11px;color:#5b21b6;line-height:1.5;margin:8px 0 12px;}
+.wrapper--results{position:sticky;top:20px;background:#fff;border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow-panel);padding:24px;}
+.results-heading{font-size:22px;font-weight:600;color:var(--navy);margin-bottom:2px;}
+.results-subtitle{font-size:11px;color:var(--text-light);margin-bottom:14px;}
+.savings-line{display:flex;justify-content:space-between;align-items:center;padding:5px 0;}
+.savings-line-label{font-size:13px;color:var(--navy);}
+.savings-line-amount{font-size:13px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums;}
+.savings-line--excluded{opacity:0.4;}
+.savings-line--excluded .savings-line-label{text-decoration:line-through;}
+.excluded-tag{font-size:10px;font-weight:500;color:var(--text-light);background:#f3f4f6;border-radius:3px;padding:1px 5px;margin-left:6px;}
+.savings-divider{border:none;border-top:1px solid var(--border);margin:10px 0;}
+.savings-total-line{display:flex;justify-content:space-between;align-items:center;padding:6px 0;}
+.savings-total-label{font-size:13px;font-weight:600;color:#666;}
+.savings-total-amount{font-size:18px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums;}
+.roi-section{margin:14px 0;padding:14px;background:#f0f7ff;border-radius:6px;}
+.roi-row{display:flex;justify-content:space-between;align-items:baseline;}
+.roi-label{font-size:20px;font-weight:500;color:var(--blue);}
+.roi-value{font-size:24px;font-weight:700;color:var(--blue);}
+.roi-sublabel{font-size:12px;color:var(--text-light);margin-top:4px;}
+.savings-cost-line{display:flex;justify-content:space-between;padding:3px 0;}
+.savings-cost-label{font-size:12px;color:var(--text-light);}
+.savings-cost-amount{font-size:13px;font-weight:600;color:var(--navy);}
+.roi-chart{margin:16px 0 8px;padding-top:16px;border-top:1px solid var(--border);}
+.roi-chart-title{font-size:13px;font-weight:600;color:var(--navy);margin-bottom:12px;}
+.roi-chart-body{display:flex;align-items:flex-end;gap:20px;}
+.roi-chart-bars{display:flex;gap:16px;flex:1;height:120px;}
+.roi-bar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;}
+.roi-bar-wrap{flex:1;width:100%;display:flex;flex-direction:column;justify-content:flex-end;border-bottom:2px solid var(--navy);}
+.roi-bar{width:100%;max-width:48px;margin:0 auto;display:flex;flex-direction:column;justify-content:flex-end;border-radius:3px 3px 0 0;overflow:hidden;}
+.roi-bar-segment{width:100%;}
+.roi-bar-label{font-size:11px;color:var(--text-light);padding-top:6px;text-align:center;font-weight:500;}
+.roi-chart-legend{display:flex;flex-direction:column;gap:5px;flex-shrink:0;}
+.roi-legend-item{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--text-light);white-space:nowrap;}
+.roi-legend-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.lever-card{border-bottom:1px solid #eee;padding:14px 0;}
+.lever-card:last-child{border-bottom:none;}
+.lever-card.lever-disabled{opacity:0.45;}
+.lever-card.lever-disabled .lever-name{text-decoration:line-through;}
+.lever-switch{position:relative;display:inline-block;width:32px;height:17px;flex-shrink:0;}
+.lever-switch input{opacity:0;width:0;height:0;position:absolute;}
+.lever-switch-track{position:absolute;cursor:pointer;inset:0;background:#ccc;border-radius:17px;transition:background 0.2s;}
+.lever-switch-track::before{content:'';position:absolute;height:13px;width:13px;left:2px;bottom:2px;background:#fff;border-radius:50%;transition:transform 0.2s;}
+.lever-switch input:checked + .lever-switch-track{background:var(--green);}
+.lever-switch input:checked + .lever-switch-track::before{transform:translateX(15px);}
+.lever-header{display:flex;align-items:center;cursor:pointer;user-select:none;gap:10px;}
+.lever-info{flex:1;min-width:0;}
+.lever-name{font-size:14px;font-weight:600;color:var(--navy);}
+.lever-desc-short{font-size:12px;color:var(--text-light);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.lever-amount{font-size:15px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.lever-toggle{font-size:11px;color:var(--text-light);transition:transform 0.2s;}
+.lever-card.expanded .lever-toggle{transform:rotate(180deg);}
+.lever-body{max-height:0;overflow:hidden;transition:max-height 0.5s ease;}
+.lever-card.expanded .lever-body{max-height:2400px;}
+.lever-body-inner{padding:14px 0 8px 20px;}
+.lever-full-desc{font-size:13px;color:var(--text-light);margin-bottom:14px;line-height:1.5;}
+.param-group-title{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.4px;color:var(--blue);margin-top:14px;margin-bottom:6px;padding-bottom:4px;border-bottom:1px solid #eee;}
+.param-group-title:first-child{margin-top:0;}
+.lever-params{display:flex;flex-direction:column;gap:8px;margin-bottom:10px;}
+.param-row{display:flex;align-items:center;gap:8px;}
+.param-label{font-size:12px;color:var(--navy);min-width:190px;flex-shrink:0;display:flex;align-items:center;gap:4px;}
+.cite-icon{display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;border-radius:50%;background:#e8e8e8;color:#888;font-size:8px;font-style:italic;cursor:help;position:relative;flex-shrink:0;}
+.cite-tooltip{display:none;position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:8px 12px;border-radius:6px;font-size:11px;font-weight:400;font-style:normal;line-height:1.5;white-space:normal;width:260px;z-index:100;box-shadow:0 4px 12px rgba(0,0,0,0.15);}
+.cite-tooltip::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:var(--navy);}
+.cite-icon:hover .cite-tooltip{display:block;}
+input[type="range"]{-webkit-appearance:none;appearance:none;height:4px;background:#ddd;border-radius:2px;outline:none;flex:1;min-width:60px;cursor:pointer;}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:var(--blue);cursor:pointer;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.3);}
+.param-value-input{width:80px;min-width:80px;text-align:right;font-size:12px;font-weight:600;border:1px solid #d1d5db;border-radius:4px;padding:3px 5px;background:#fff;color:var(--navy);outline:none;font-family:inherit;transition:border-color 0.15s;}
+.param-value-input:focus{border-color:var(--blue);}
+.param-unit{font-size:10px;color:var(--text-light);width:28px;min-width:28px;}
+.lever-formula{background:#f8f9fb;border:1px solid #eee;border-radius:4px;padding:9px 12px;font-family:'SF Mono','Fira Code',monospace;font-size:11px;color:var(--navy);margin-bottom:8px;line-height:1.7;}
+.group-formula{background:#f8f9fb;border:1px solid #eee;border-radius:4px;padding:9px 12px;font-family:'SF Mono','Fira Code',monospace;font-size:11px;color:var(--navy);margin:6px 0 10px;line-height:1.6;}
+.lever-sources{list-style:none;padding:0;margin-top:4px;}
+.lever-sources li{font-size:10px;color:var(--text-light);padding:2px 0 2px 12px;position:relative;}
+.lever-sources li::before{content:'';position:absolute;left:0;top:8px;width:4px;height:4px;background:#ddd;border-radius:50%;}
+.sub-group-switch{position:relative;display:inline-block;width:26px;height:14px;flex-shrink:0;margin-left:8px;}
+.sub-group-switch input{opacity:0;width:0;height:0;position:absolute;}
+.sub-group-switch-track{position:absolute;cursor:pointer;inset:0;background:#ccc;border-radius:14px;transition:background 0.2s;}
+.sub-group-switch-track::before{content:'';position:absolute;height:10px;width:10px;left:2px;bottom:2px;background:#fff;border-radius:50%;transition:transform 0.2s;}
+.sub-group-switch input:checked + .sub-group-switch-track{background:var(--green);}
+.sub-group-switch input:checked + .sub-group-switch-track::before{transform:translateX(12px);}
+.param-group-params{transition:opacity 0.2s;}
+.sub-group-disabled{opacity:0.35;pointer-events:none;}
+.sub-group-disabled-title{opacity:0.6;}
+.general-assumption-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid #eee;}
+.general-assumptions-grid .general-assumption-row:last-child{border-bottom:none;}
+.general-assumption-row label{font-size:13px;color:var(--navy);flex:1;padding-right:16px;}
+.assumption-input,.cost-input{width:80px;padding:6px 8px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;font-weight:500;color:var(--navy);font-family:inherit;outline:none;text-align:center;}
+.assumption-input:focus,.cost-input:focus{border-color:var(--blue);}
+.general-assumption-row select{width:80px;padding:6px 4px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;font-weight:500;color:var(--navy);font-family:inherit;outline:none;background:#fff;}
+.cost-table-row{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.cost-label{flex:1;font-size:13px;color:var(--navy);}
+.cost-total-row{display:flex;justify-content:space-between;padding-top:10px;border-top:1px solid var(--border);margin-top:6px;}
+.cost-total-label{font-size:13px;font-weight:600;color:var(--navy);}
+.cost-total-amount{font-size:16px;font-weight:700;color:var(--navy);}
+.results-actions{display:flex;gap:8px;margin-top:14px;}
+.btn{flex:1;padding:10px 12px;font-size:13px;font-weight:600;font-family:inherit;border:none;border-radius:6px;cursor:pointer;text-align:center;transition:background 0.15s;}
+.btn--primary{background:var(--blue);color:#fff;}
+.btn--primary:hover{background:#0256c7;}
+.btn--primary:disabled{background:#d0d5dd;cursor:not-allowed;}
+.btn--secondary{background:#fff;color:var(--blue);border:1px solid var(--blue) !important;}
+.btn--secondary:hover{background:#f0f5ff;}
+.btn--pptx{background:#00263e;color:#fff;border:none !important;margin-top:8px;}
+.btn--pptx:hover{background:#0f3a58;}
+footer{margin-top:40px;padding:24px 0 32px;border-top:1px solid var(--border);background:#f9fafb;}
+footer h3{font-size:14px;font-weight:600;margin-bottom:12px;color:var(--navy);}
+.sources-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;}
+.source-item{font-size:11px;color:var(--text-light);line-height:1.5;}
+footer .disclaimer{margin-top:16px;font-size:11px;color:var(--text-light);font-style:italic;}
+</style>
+</head>
+<body>
+<div class="wrapper--header">
+  <div class="container">
+    <div class="odfl-badge">Old Dominion Freight Line - Business Case</div>
+    <h1><strong>Connected Maintenance</strong> Business Value Calculator</h1>
+    <p class="p--subtitle">Pre-populated from ODFL discovery call - April 2, 2026. Ordered per stakeholder preference: Capacity, Warranty, Vendor Management, Capital Planning.</p>
+  </div>
+</div>
+<div class="wrapper--main container">
+  <div class="flex-row">
+    <div class="col-left">
+      <button class="section-toggle expanded" id="toggle-fleet" onclick="toggleSection('fleet')" style="border-top:none;">
+        <div><h3>ODFL Fleet Data</h3><div class="toggle-desc">Inputs captured from call - update when asset tab data is received.</div></div>
+        <svg class="toggle-icon" width="14" height="9" viewBox="0 0 14 9" fill="none"><path stroke="#333" stroke-width="1.5" d="M.736 1.263 6.883 7.41l6.147-6.147"/></svg>
+      </button>
+      <div class="section-body" id="body-fleet">
+        <div class="odfl-note">Note: 11,000 powered includes switchers and forklifts. $350M is R&amp;M only. Exact asset counts to be confirmed.</div>
+        <h5 class="group-title">Fleet &amp; Cost Inputs</h5>
+        <div class="input-grid-2col" id="fleet-inputs-grid"></div>
+      </div>
+      <div class="section-collapsible">
+        <button class="section-toggle" id="toggle-granular" onclick="toggleSection('granular')">
+          <div><h3>Value Driver Detail</h3><div class="toggle-desc">All categories included. Toggle individual levers on/off. Admin Productivity and Technician Retention off by default per call.</div></div>
+          <svg class="toggle-icon" width="14" height="9" viewBox="0 0 14 9" fill="none"><path stroke="#333" stroke-width="1.5" d="M.736 1.263 6.883 7.41l6.147-6.147"/></svg>
+        </button>
+        <div class="section-body" id="body-granular"><div id="levers-container"></div></div>
+      </div>
+      <div class="section-collapsible">
+        <button class="section-toggle" id="toggle-assumptions" onclick="toggleSection('assumptions')">
+          <div><h3>Cost Assumptions</h3><div class="toggle-desc">Platform pricing and implementation cost inputs.</div></div>
+          <svg class="toggle-icon" width="14" height="9" viewBox="0 0 14 9" fill="none"><path stroke="#333" stroke-width="1.5" d="M.736 1.263 6.883 7.41l6.147-6.147"/></svg>
+        </button>
+        <div class="section-body" id="body-assumptions"><div id="assumptions-inputs"></div></div>
+      </div>
+    </div>
+    <div class="col-right">
+      <div class="wrapper--results">
+        <h2 class="results-heading">ODFL Savings</h2>
+        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:14px 16px;margin-bottom:16px;">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#64748b;margin-bottom:10px;">Business Context - Q1 2026</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;align-items:flex-start;gap:10px;">
+              <div style="flex-shrink:0;width:28px;height:28px;border-radius:6px;background:#fee2e2;display:flex;align-items:center;justify-content:center;font-size:14px;">&#128201;</div>
+              <div><div style="font-size:12px;font-weight:600;color:var(--navy);">Revenue/day down 3.3% YoY</div><div style="font-size:11px;color:var(--text-light);line-height:1.4;">LTL tons/day fell 6.8% in Feb 2026. Cost discipline is the priority.</div></div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:10px;">
+              <div style="flex-shrink:0;width:28px;height:28px;border-radius:6px;background:#fef3c7;display:flex;align-items:center;justify-content:center;font-size:14px;">&#128666;</div>
+              <div><div style="font-size:12px;font-weight:600;color:var(--navy);">Active fleet right-sizing underway</div><div style="font-size:11px;color:var(--text-light);line-height:1.4;">~1,000 trucks removed in 2025. Q1 volume supports continued defleet.</div></div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:10px;">
+              <div style="flex-shrink:0;width:28px;height:28px;border-radius:6px;background:#dcfce7;display:flex;align-items:center;justify-content:center;font-size:14px;">&#9888;</div>
+              <div><div style="font-size:12px;font-weight:600;color:var(--navy);">Parts cost &amp; availability cited as risk</div><div style="font-size:11px;color:var(--text-light);line-height:1.4;">ODFL Q1 filing flags parts supply and outsourced labor as material risks.</div></div>
+            </div>
+          </div>
+          <div style="margin-top:10px;padding-top:10px;border-top:1px solid #e2e8f0;font-size:10px;color:#94a3b8;">Source: ODFL Q1 2026 update, Mar 3 2026</div>
+        </div>
+        <div id="savings-panel"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer id="sources-section">
+  <div class="container">
+    <h3>Research Sources</h3>
+    <div class="sources-grid" id="sources-grid"></div>
+    <p class="disclaimer">Estimates based on ODFL discovery call inputs (Apr 2, 2026) and industry benchmarks.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+
+<!-- PPTX Modal -->
+<div id="pptx-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:999;align-items:center;justify-content:center;padding:20px;">
+  <div style="background:#fff;border-radius:12px;padding:32px;max-width:560px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+      <div>
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#94a3b8;margin-bottom:4px;">Samsara Connected Asset Management</div>
+        <h2 style="font-size:20px;font-weight:600;color:#00263e;margin:0;">ODFL Executive Deck Generator</h2>
+      </div>
+      <button onclick="document.getElementById('pptx-modal').style.display='none'" style="background:none;border:none;font-size:22px;color:#94a3b8;cursor:pointer;line-height:1;padding:4px;">&#215;</button>
+    </div>
+    <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:6px;padding:10px 14px;margin-bottom:20px;font-size:12px;color:#0369a1;">
+      <strong id="pm-total-display">Values pre-filled from calculator</strong> — adjust if needed, then click Generate.
+    </div>
+    <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#94a3b8;margin-bottom:10px;">Presentation Settings</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
+      <div><label style="display:block;font-size:12px;font-weight:500;color:#00263e;margin-bottom:4px;">Presenter Name</label><input id="pm-presenter" type="text" value="Ben Fishburn" style="width:100%;border:1px solid #e5e7eb;border-radius:6px;padding:7px 10px;font-size:13px;font-family:inherit;"></div>
+      <div><label style="display:block;font-size:12px;font-weight:500;color:#00263e;margin-bottom:4px;">Date</label><input id="pm-date" type="text" value="April 2026" style="width:100%;border:1px solid #e5e7eb;border-radius:6px;padding:7px 10px;font-size:13px;font-family:inherit;"></div>
+    </div>
+    <div style="margin-bottom:20px;"><label style="display:block;font-size:12px;font-weight:500;color:#00263e;margin-bottom:4px;">Confidentiality Label</label>
+      <select id="pm-conf" style="width:100%;border:1px solid #e5e7eb;border-radius:6px;padding:7px 10px;font-size:13px;font-family:inherit;background:#fff;">
+        <option>CONFIDENTIAL</option>
+        <option selected>CONFIDENTIAL - FOR DISCUSSION PURPOSES ONLY</option>
+        <option>DRAFT - INTERNAL ONLY</option>
+      </select>
+    </div>
+    <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#94a3b8;margin-bottom:10px;">Savings Values (from calculator)</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;">
+      <div><label style="display:block;font-size:12px;font-weight:500;color:#00263e;margin-bottom:4px;">Resource &amp; Capacity Planning ($)</label><input id="pm-v1" type="text" style="width:100%;border:1px solid #e5e7eb;border-radius:6px;padding:7px 10px;font-size:13px;font-family:inherit;"></div>
+      <div><label style="display:block;font-size:12px;font-weight:500;color:#00263e;margin-bottom:4px;">Warranty Recovery ($)</label><input id="pm-v2" type="text" style="width:100%;border:1px solid #e5e7eb;border-radius:6px;padding:7px 10px;font-size:13px;font-family:inherit;"></div>
+      <div><label style="display:block;font-size:12px;font-weight:500;color:#00263e;margin-bottom:4px;">Vendor Management ($)</label><input id="pm-v3" type="text" style="width:100%;border:1px solid #e5e7eb;border-radius:6px;padding:7px 10px;font-size:13px;font-family:inherit;"></div>
+      <div><label style="display:block;font-size:12px;font-weight:500;color:#00263e;margin-bottom:4px;">Capital Planning ($)</label><input id="pm-v4" type="text" style="width:100%;border:1px solid #e5e7eb;border-radius:6px;padding:7px 10px;font-size:13px;font-family:inherit;"></div>
+      <div><label style="display:block;font-size:12px;font-weight:500;color:#00263e;margin-bottom:4px;">SAP Cost Avoidance ($)</label><input id="pm-v5" type="text" style="width:100%;border:1px solid #e5e7eb;border-radius:6px;padding:7px 10px;font-size:13px;font-family:inherit;"></div>
+      <div><label style="display:block;font-size:12px;font-weight:500;color:#00263e;margin-bottom:4px;">Annual Contract Value ($)</label><input id="pm-acv" type="text" style="width:100%;border:1px solid #e5e7eb;border-radius:6px;padding:7px 10px;font-size:13px;font-family:inherit;"></div>
+    </div>
+    <button id="pm-gen-btn" onclick="runPptxGeneration()" style="width:100%;padding:13px;background:#00263e;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;">Generate &amp; Download PowerPoint</button>
+    <div id="pm-status" style="display:none;margin-top:12px;padding:10px 14px;border-radius:6px;font-size:12px;"></div>
+    <p style="font-size:11px;color:#94a3b8;text-align:center;margin-top:10px;">Opens in PowerPoint or upload to Google Slides via File &rarr; Import slides.</p>
+  </div>
+</div>
+
+<script>
+var FLEET_TYPES = [
+  {value:"heavy", label:"Heavy-duty (Class 7-8)",   cpow:19800, dday:600, tratio:15, pprice:150000, src:"ATRI 2024"},
+  {value:"medium",label:"Medium-duty (Class 4-6)",  cpow:10000, dday:400, tratio:20, pprice:80000,  src:"Industry avg"},
+  {value:"light", label:"Light-duty (Class 1-3)",   cpow:3500,  dday:200, tratio:30, pprice:35000,  src:"Industry avg"},
+  {value:"mixed", label:"Mixed fleet",               cpow:12000, dday:450, tratio:18, pprice:100000, src:"Blended avg"}
+];
+
+var INPUT_DEFS = [
+  {id:"poweredAssets",  label:"# of Powered Assets",          ph:"11,000",      note:"Incl. switchers and forklifts per ODFL (Apr 2 call)"},
+  {id:"otherEquipment", label:"# of Other Equipment",         ph:"50,000",      note:"Trailers and chassis - confirmed ODFL (Apr 2 call)"},
+  {id:"fleetType",      label:"Fleet Type",                   sel:true,         note:"Heavy-duty confirmed by ODFL"},
+  {id:"maintSpend",     label:"Annual Maintenance Spend ($)",  ph:"350,000,000", note:"R&M only - ODFL confirmed $350M"},
+  {id:"inHousePercent", label:"In-House Maintenance (%)",      ph:"50",          note:"50% in-house confirmed by ODFL"}
+];
+
+var LEVERS = [
+  {
+    id:"techProductivity", name:"Resource & Capacity Planning", color:"#3B82F6", on:true,
+    short:"Buy down outsourced work by freeing in-house tech capacity",
+    desc:"ODFL confirmed 500 in-house techs. A 10% wrench time improvement frees capacity used to insource outsourced repairs at 3x in-house labor. Engine rebuilds and work at locations without shops are un-addressable (~30% of outsourced); ~20% of total spend is the realistic insourcing opportunity.",
+    params:[
+      {id:"numTechs",      label:"In-house technicians",                 unit:"",   val:500,  mn:0,  mx:2000, st:10,  confirmed:true,  cite:"ODFL confirmed 500 in-house technicians on Apr 2 call."},
+      {id:"wrenchPP",      label:"Wrench time improvement",              unit:"pp", val:10,   mn:0,  mx:30,   st:1,   confirmed:true,  cite:"ODFL agreed 10pp is appropriate for business case."},
+      {id:"techRate",      label:"In-house burdened tech rate",          unit:"$",  val:45,   mn:25, mx:100,  st:1,   confirmed:true,  cite:"ODFL confirmed $45/hr on call."},
+      {id:"osMultiple",    label:"Outsourced vs in-house rate multiple", unit:"x",  val:3,    mn:1,  mx:5,    st:0.5, confirmed:true,  cite:"ODFL confirmed outsourced work costs ~3x in-house labor rate."},
+      {id:"addressablePct",label:"Addressable outsourced work (%)",      unit:"%",  val:20,   mn:0,  mx:50,   st:5,   confirmed:true,  cite:"ODFL: ~30% of outsourced is un-addressable. Remaining ~20% of total spend is the realistic insourcing target."}
+    ],
+    calc:function(s,e) {
+      var freed = s.numTechs * 2080 * (s.wrenchPP / 100);
+      var osSp = e("maintSpend") * (Math.max(0, 100 - s.inHousePercent) / 100);
+      var addr = osSp * (s.addressablePct / 100);
+      var sav = freed * s.techRate * (s.osMultiple - 1);
+      return Math.max(0, Math.min(sav, addr));
+    },
+    fml:function(s,e,f) {
+      var freed = s.numTechs * 2080 * (s.wrenchPP / 100);
+      var osSp = e("maintSpend") * (Math.max(0, 100 - s.inHousePercent) / 100);
+      var addr = osSp * (s.addressablePct / 100);
+      var sav = freed * s.techRate * (s.osMultiple - 1);
+      var val = Math.max(0, Math.min(sav, addr));
+      return fN(s.numTechs) + " techs x 2,080 hrs x " + s.wrenchPP + "pp = <strong>" + fN(Math.round(freed)) + " freed hrs</strong><br>"
+        + "Insourcing value: " + fN(Math.round(freed)) + " x " + f(s.techRate) + " x (" + s.osMultiple + "x - 1) = " + f(sav) + "<br>"
+        + "Addressable cap (" + s.addressablePct + "% of " + f(osSp) + " outsourced): " + f(addr) + "<br>"
+        + "= <strong>" + f(val) + "</strong>";
+    },
+    srcs:["ODFL (Apr 2): freed tech hours buy down outsourced work at ~3x in-house rate. ~20% of total maintenance is addressable for insourcing."]
+  },
+  {
+    id:"warranty", name:"Warranty Recovery", color:"#10B981", on:true,
+    short:"Capture the ~$13-15M annual warranty opportunity currently left on the table",
+    desc:"ODFL broke warranty into two buckets: new truck warranty (~3% of capex over 9-yr depreciation = ~$10M/yr) and parts warranty (~$130M spend at 1.75% accrual = ~$2.3-5M/yr). Total ~$15M eligible. ODFL currently recovers less than $2M (~14%). Target: 80%+ with CAM tooling.",
+    tgroups:true,
+    params:[
+      {id:"capexSpend",   label:"Annual equipment capex ($)",         unit:"$",   val:350000000, mn:0, mx:1000000000, st:5000000, confirmed:true,  grp:"New Truck Warranty", cite:"ODFL: ~$350M annual equipment capex."},
+      {id:"oemAccrual",   label:"OEM warranty accrual rate (%)",      unit:"%",   val:3,         mn:0, mx:10,         st:0.5,     confirmed:true,  grp:"New Truck Warranty", cite:"ODFL: OEMs accrue ~3% of purchase price for warranty claims."},
+      {id:"deprYears",    label:"Depreciation period (yrs)",          unit:"yrs", val:9,         mn:3, mx:15,         st:1,       confirmed:true,  grp:"New Truck Warranty", cite:"ODFL confirmed 9-yr depreciation period."},
+      {id:"partsSpend",   label:"Annual parts spend ($)",             unit:"$",   val:130000000, mn:0, mx:500000000,  st:5000000, confirmed:true,  grp:"Parts Warranty",     cite:"ODFL: ~$130M of the $350M R&M is parts spend."},
+      {id:"partsAccrual", label:"Parts warranty accrual rate (%)",   unit:"%",   val:1.75,      mn:0, mx:5,          st:0.25,    grp:"Parts Warranty",     cite:"ODFL: 1.5-2% accrual on replacement parts."},
+      {id:"curRecovery",  label:"Current recovery rate (%)",          unit:"%",   val:14,        mn:0, mx:100,        st:1,       confirmed:true,  grp:"Recovery Rates",     cite:"ODFL recovers less than $2M/year out of ~$15M eligible = ~14%."},
+      {id:"tgtRecovery",  label:"Target recovery rate with CAM (%)", unit:"%",   val:80,        mn:0, mx:100,        st:1,       confirmed:true,  grp:"Recovery Rates",     cite:"OEMs accrue expecting full payout. 80%+ achievable."}
+    ],
+    gfml:{
+      "New Truck Warranty":function(s,e,f) {
+        var pot = s.capexSpend * (s.oemAccrual / 100) / (s.deprYears / 5);
+        return f(s.capexSpend) + " capex x " + s.oemAccrual + "% OEM accrual / (" + s.deprYears + " yrs / 5-yr warranty) = <strong>" + f(Math.max(0,pot)) + "/yr potential</strong>";
+      },
+      "Parts Warranty":function(s,e,f) {
+        var pot = s.partsSpend * (s.partsAccrual / 100);
+        return f(s.partsSpend) + " parts spend x " + s.partsAccrual + "% accrual = <strong>" + f(Math.max(0,pot)) + "/yr potential</strong>";
+      },
+      "Recovery Rates":function(s,e,f) {
+        var tp = disabledGroups.has("New Truck Warranty") ? 0 : s.capexSpend * (s.oemAccrual / 100) / (s.deprYears / 5);
+        var pp = disabledGroups.has("Parts Warranty") ? 0 : s.partsSpend * (s.partsAccrual / 100);
+        var val = Math.max(0, (tp + pp) * ((s.tgtRecovery - s.curRecovery) / 100));
+        return "Total eligible: " + f(tp + pp) + " x (" + s.tgtRecovery + "% target - " + s.curRecovery + "% current) = <strong>" + f(val) + "</strong>";
+      }
+    },
+    calc:function(s) {
+      var tp = disabledGroups.has("New Truck Warranty") ? 0 : s.capexSpend * (s.oemAccrual / 100) / (s.deprYears / 5);
+      var pp = disabledGroups.has("Parts Warranty") ? 0 : s.partsSpend * (s.partsAccrual / 100);
+      return Math.max(0, (tp + pp) * ((s.tgtRecovery - s.curRecovery) / 100));
+    },
+    fml:function() { return ""; },
+    srcs:["ODFL (Apr 2): ~$10M new truck + $3-5M/yr parts = ~$15M total. Currently less than $2M recovered."],
+    gsrcs:{
+      "New Truck Warranty":["ODFL: 3% OEM accrual on purchase price. 9-yr depreciation period confirmed."],
+      "Parts Warranty":["ODFL: every part has a minimum 1-yr warranty. ~$130M parts spend."],
+      "Recovery Rates":["ODFL: target 80%+ with CAM."]
+    }
+  },
+  {
+    id:"vendorMgmt", name:"Vendor Management", color:"#8B5CF6", on:true,
+
+    short:"Reduce outsourced spend via invoice auditing and rate negotiation",
+    desc:"With 50% of $350M outsourced (~$175M), AI invoice scanning and better vendor performance data create two recovery channels: catching billing errors and overcharges, and negotiating improved rates.",
+    tgroups:true,
+    params:[
+      {id:"overchargePct", label:"Recoverable invoice overcharges (%)", unit:"%", val:3, mn:0, mx:15, st:0.5, grp:"Invoice Overcharge Recovery", cite:"AI scanning flags duplicate charges and billing errors. Default 3% is conservative."},
+      {id:"ratePct",       label:"Rate reduction via negotiation (%)",  unit:"%", val:2, mn:0, mx:10, st:0.5, grp:"Vendor Rate Negotiation",    cite:"Better vendor performance data enables competitive re-negotiation."}
+    ],
+    gfml:{
+      "Invoice Overcharge Recovery":function(s,e,f) {
+        var os = e("maintSpend") * (Math.max(0, 100 - s.inHousePercent) / 100);
+        return f(e("maintSpend")) + " x " + Math.max(0,100-s.inHousePercent) + "% outsourced x " + s.overchargePct + "% = <strong>" + f(Math.max(0, os * s.overchargePct / 100)) + "</strong>";
+      },
+      "Vendor Rate Negotiation":function(s,e,f) {
+        var os = e("maintSpend") * (Math.max(0, 100 - s.inHousePercent) / 100);
+        return f(e("maintSpend")) + " x " + Math.max(0,100-s.inHousePercent) + "% outsourced x " + s.ratePct + "% = <strong>" + f(Math.max(0, os * s.ratePct / 100)) + "</strong>";
+      }
+    },
+    calc:function(s,e) {
+      var os = e("maintSpend") * (Math.max(0, 100 - s.inHousePercent) / 100);
+      var oc = disabledGroups.has("Invoice Overcharge Recovery") ? 0 : os * s.overchargePct / 100;
+      var nr = disabledGroups.has("Vendor Rate Negotiation") ? 0 : os * s.ratePct / 100;
+      return Math.max(0, oc + nr);
+    },
+    fml:function() { return ""; },
+    srcs:["Bramco/Samsara: AI invoice scanning recovered billing overcharges at scale.","TBD: to be refined in ODFL follow-up session."],
+    gsrcs:{
+      "Invoice Overcharge Recovery":["Bramco/Samsara: AI scanning flags errors and duplicate charges."],
+      "Vendor Rate Negotiation":["TBD - not discussed on Apr 2 call."]
+    }
+  },
+  {
+    id:"comebacks", name:"Avoidable Repeat Shop Visits", color:"#F97316", on:true,
+    short:"Reduce comeback repairs with Smart Work Orders and consolidated history",
+    desc:"Not explicitly discussed on Apr 2 call. Industry data: 10-20% of shop visits result in an avoidable return visit due to incomplete diagnosis, missed items, or parts issues.",
+    params:[
+      {id:"comebackPct",    label:"Comeback rate (% of work orders)",     unit:"%", val:10,  mn:0, mx:30,   st:1,  cite:"Industry estimate: 10-20% of shop visits result in avoidable return visits."},
+      {id:"revisitPower",   label:"Cost per revisit - power unit ($)",     unit:"$", val:470, mn:50,mx:2000, st:10, cite:"Estimated: 3 hrs tech labor + 0.5 days downtime + 1 hr admin = $470."},
+      {id:"revisitTrailer", label:"Cost per revisit - trailer ($)",        unit:"$", val:235, mn:50,mx:1000, st:10, cite:"Estimated: 1.5 hrs tech labor + 0.25 days downtime + 0.5 hr admin = ~$235."},
+      {id:"reworkRedPct",   label:"Reduction with Smart Work Orders (%)", unit:"%", val:30,  mn:0, mx:100,  st:5,  cite:"Smart Work Orders surface open issues and auto-create work orders from DVIRs."}
+    ],
+    calc:function(s) {
+      var pWO = (s.poweredAssets||0) * (s.woPowered||15);
+      var tWO = (s.otherEquipment||0) * (s.woOther||6);
+      return Math.max(0, (pWO * s.comebackPct/100 * s.revisitPower + tWO * s.comebackPct/100 * s.revisitTrailer) * (s.reworkRedPct / 100));
+    },
+    fml:function(s,e,f) {
+      var pWO = (s.poweredAssets||0) * (s.woPowered||15);
+      var tWO = (s.otherEquipment||0) * (s.woOther||6);
+      var pCB = Math.round(pWO * s.comebackPct/100);
+      var tCB = Math.round(tWO * s.comebackPct/100);
+      var rc = pCB * s.revisitPower + tCB * s.revisitTrailer;
+      var val = rc * (s.reworkRedPct / 100);
+      return "Powered comebacks: " + fN(Math.round(pWO)) + " WO x " + s.comebackPct + "% = " + fN(pCB) + " x " + f(s.revisitPower) + " = " + f(pCB*s.revisitPower) + "<br>"
+        + "Trailer comebacks: " + fN(Math.round(tWO)) + " WO x " + s.comebackPct + "% = " + fN(tCB) + " x " + f(s.revisitTrailer) + " = " + f(tCB*s.revisitTrailer) + "<br>"
+        + "Total: " + f(rc) + " x " + s.reworkRedPct + "% = <strong>" + f(Math.max(0,val)) + "</strong>";
+    },
+    srcs:["Industry estimate: 10-20% of shop visits result in avoidable repeat visits.","Not discussed on Apr 2 call - industry defaults used."]
+  },
+  {
+    id:"capitalPlanning", name:"Capital Planning", color:"#F59E0B", on:true,
+    short:"Reduce carrying costs by right-sizing spare ratio with better uptime data",
+    desc:"ODFL framing: downtime value is NOT lost revenue. Value = improving availability, defleet, and saving fixed carrying costs of $3,500-5,000 per truck per year. Power units: 90% to 93% target. Trailers: currently at 10% unavailability.",
+    tgroups:true,
+    params:[
+      {id:"curPowerAvail",   label:"Current power availability (%)",         unit:"%", val:90,   mn:50, mx:100, st:1,    grp:"Power Unit Right-Sizing", cite:"ODFL current availability KPI is 90%."},
+      {id:"tgtPowerAvail",   label:"Target power availability with CAM (%)", unit:"%", val:93,   mn:50, mx:100, st:1,    grp:"Power Unit Right-Sizing", cite:"93% is a conservative mid-point; 95% is aspirational."},
+      {id:"powerFixedCost",  label:"Fixed cost per removed power unit/yr",   unit:"$", val:4000, mn:1000,mx:10000,st:500,grp:"Power Unit Right-Sizing", cite:"ODFL: $3,500-$5,000/truck/yr. $4,000 is the midpoint."},
+      {id:"curTrailerAvail", label:"Current trailer availability (%)",        unit:"%", val:90,   mn:50, mx:100, st:1,    grp:"Trailer Right-Sizing",    cite:"ODFL trailers run ~10% unavailability per internal scorecard."},
+      {id:"tgtTrailerAvail", label:"Target trailer availability (%)",          unit:"%", val:94,   mn:50, mx:100, st:1,    grp:"Trailer Right-Sizing",    cite:"94% is a conservative target."},
+      {id:"trailerFixedCost",label:"Fixed cost per removed trailer/yr",       unit:"$", val:1500, mn:500,mx:5000, st:250,  grp:"Trailer Right-Sizing",    cite:"Estimated fixed carrying cost for non-running trailers."}
+    ],
+    gfml:{
+      "Power Unit Right-Sizing":function(s,e,f) {
+        var pa = s.poweredAssets || 0;
+        var freed = Math.round(pa * Math.max(0, s.tgtPowerAvail - s.curPowerAvail) / 100);
+        return fN(pa) + " powered x (" + s.tgtPowerAvail + "% - " + s.curPowerAvail + "%) = <strong>" + fN(freed) + " units</strong> defleetable<br>" + fN(freed) + " x " + f(s.powerFixedCost) + "/yr = <strong>" + f(Math.max(0, freed * s.powerFixedCost)) + "</strong>";
+      },
+      "Trailer Right-Sizing":function(s,e,f) {
+        var oe = s.otherEquipment || 0;
+        var freed = Math.round(oe * Math.max(0, s.tgtTrailerAvail - s.curTrailerAvail) / 100);
+        return fN(oe) + " trailers x (" + s.tgtTrailerAvail + "% - " + s.curTrailerAvail + "%) = <strong>" + fN(freed) + " units</strong> defleetable<br>" + fN(freed) + " x " + f(s.trailerFixedCost) + "/yr = <strong>" + f(Math.max(0, freed * s.trailerFixedCost)) + "</strong>";
+      }
+    },
+    calc:function(s) {
+      var pv = disabledGroups.has("Power Unit Right-Sizing") ? 0 : Math.round(s.poweredAssets * Math.max(0, s.tgtPowerAvail - s.curPowerAvail) / 100) * s.powerFixedCost;
+      var tv = disabledGroups.has("Trailer Right-Sizing") ? 0 : Math.round(s.otherEquipment * Math.max(0, s.tgtTrailerAvail - s.curTrailerAvail) / 100) * s.trailerFixedCost;
+      return Math.max(0, pv + tv);
+    },
+    fml:function() { return ""; },
+    srcs:["ODFL (Apr 2): downtime value = fleet reduction NOT lost revenue.","ODFL: $3,500-$5,000/truck/yr fixed carrying cost. ~1,000 trucks removed in 2025."],
+    gsrcs:{
+      "Power Unit Right-Sizing":["ODFL: 90% to 95% aspirational; 93% conservative. $4K/truck/yr fixed cost."],
+      "Trailer Right-Sizing":["ODFL: 10% trailer unavailability on scorecard."]
+    }
+  },
+  {
+    id:"comebacks", name:"Avoidable Repeat Shop Visits", color:"#F97316", on:true,
+    short:"Reduce comeback repairs with Smart Work Orders and consolidated history",
+    desc:"Not explicitly discussed on Apr 2 call. Industry data: 10-20% of shop visits result in an avoidable return visit due to incomplete diagnosis, missed items, or parts issues.",
+    params:[
+      {id:"comebackPct",    label:"Comeback rate (% of work orders)",     unit:"%", val:10,  mn:0, mx:30,   st:1,  cite:"Industry estimate: 10-20% of shop visits result in avoidable return visits."},
+      {id:"revisitPower",   label:"Cost per revisit - power unit ($)",     unit:"$", val:470, mn:50,mx:2000, st:10, cite:"Estimated: 3 hrs tech labor + 0.5 days downtime + 1 hr admin = $470."},
+      {id:"revisitTrailer", label:"Cost per revisit - trailer ($)",        unit:"$", val:235, mn:50,mx:1000, st:10, cite:"Estimated: 1.5 hrs tech labor + 0.25 days downtime + 0.5 hr admin = ~$235."},
+      {id:"reworkRedPct",   label:"Reduction with Smart Work Orders (%)", unit:"%", val:30,  mn:0, mx:100,  st:5,  cite:"Smart Work Orders surface open issues and auto-create work orders from DVIRs."}
+    ],
+    calc:function(s) {
+      var pWO = (s.poweredAssets||0) * (s.woPowered||15);
+      var tWO = (s.otherEquipment||0) * (s.woOther||6);
+      return Math.max(0, (pWO * s.comebackPct/100 * s.revisitPower + tWO * s.comebackPct/100 * s.revisitTrailer) * (s.reworkRedPct / 100));
+    },
+    fml:function(s,e,f) {
+      var pWO = (s.poweredAssets||0) * (s.woPowered||15);
+      var tWO = (s.otherEquipment||0) * (s.woOther||6);
+      var pCB = Math.round(pWO * s.comebackPct/100);
+      var tCB = Math.round(tWO * s.comebackPct/100);
+      var rc = pCB * s.revisitPower + tCB * s.revisitTrailer;
+      var val = rc * (s.reworkRedPct / 100);
+      return "Powered comebacks: " + fN(Math.round(pWO)) + " WO x " + s.comebackPct + "% = " + fN(pCB) + " x " + f(s.revisitPower) + " = " + f(pCB*s.revisitPower) + "<br>"
+        + "Trailer comebacks: " + fN(Math.round(tWO)) + " WO x " + s.comebackPct + "% = " + fN(tCB) + " x " + f(s.revisitTrailer) + " = " + f(tCB*s.revisitTrailer) + "<br>"
+        + "Total: " + f(rc) + " x " + s.reworkRedPct + "% = <strong>" + f(Math.max(0,val)) + "</strong>";
+    },
+    srcs:["Industry estimate: 10-20% of shop visits result in avoidable repeat visits.","Not discussed on Apr 2 call - industry defaults used."]
+  },
+  {
+    id:"sapAvoidance", name:"SAP Conversion Cost Avoidance", color:"#64748b", on:true,
+    short:"Avoid custom SAP development and ongoing maintenance costs",
+    desc:"ODFL runs SAP for enterprise operations. Building connected maintenance workflows in SAP would require significant custom development and ongoing IT maintenance. Samsara CAM displaces that investment entirely.",
+    params:[
+      {id:"sapDev",     label:"SAP custom module development ($)",       unit:"$",   val:1500000, mn:0, mx:10000000, st:100000, cite:"Custom SAP PM/CMMS module development typically runs $1-3M."},
+      {id:"sapMaint",   label:"Annual SAP maintenance and licensing ($)", unit:"$",   val:300000,  mn:0, mx:2000000,  st:25000,  cite:"Annual SAP maintenance, licensing, and IT support (~15-20% of dev cost/yr)."},
+      {id:"sapDispPct", label:"% displaced by Samsara CAM",              unit:"%",   val:100,     mn:0, mx:100,      st:5,      cite:"Percentage of planned SAP development that Samsara CAM fully replaces."},
+      {id:"sapAmortYrs",label:"Amortize dev cost over (years)",          unit:"yrs", val:5,       mn:1, mx:10,       st:1,      cite:"Development cost spread over contract term for annual comparison."}
+    ],
+    calc:function(s) {
+      var dev = (s.sapDev * (s.sapDispPct / 100)) / s.sapAmortYrs;
+      var maint = s.sapMaint * (s.sapDispPct / 100);
+      return Math.max(0, dev + maint);
+    },
+    fml:function(s,e,f) {
+      var dev = (s.sapDev * (s.sapDispPct / 100)) / s.sapAmortYrs;
+      var maint = s.sapMaint * (s.sapDispPct / 100);
+      var val = Math.max(0, dev + maint);
+      return "Dev avoidance: " + f(s.sapDev) + " x " + s.sapDispPct + "% / " + s.sapAmortYrs + " yrs = " + f(dev) + "<br>"
+        + "Maint avoidance: " + f(s.sapMaint) + " x " + s.sapDispPct + "% = " + f(maint) + "<br>"
+        + "= <strong>" + f(val) + "/yr</strong>";
+    },
+    srcs:["TBD - enter ODFL actuals when available.","Industry benchmark: custom SAP CMMS/PM module $1-3M to build."]
+  },
+  {
+    id:"adminProd", name:"Admin Productivity", color:"#06B6D4", on:false,
+    short:"Eliminate manual data entry with AI invoice scanning and workflow automation",
+    desc:"Not discussed in depth on Apr 2 call. Included for full upside modeling. To be refined in follow-up session.",
+    tgroups:true,
+    params:[
+      {id:"woPowered",   label:"Work orders / powered asset / yr",   unit:"",    val:15,  mn:0, mx:50,  st:1,   grp:"Invoice Scanning",  cite:"Powered assets typically require 12-18 scheduled and unscheduled events per year."},
+      {id:"woOther",     label:"Work orders / other equip / yr",     unit:"",    val:6,   mn:0, mx:50,  st:1,   grp:"Invoice Scanning",  cite:"Trailers and chassis: typically 4-8 maintenance events per year."},
+      {id:"manualMin",   label:"Manual time per invoice (min)",       unit:"min", val:15,  mn:1, mx:60,  st:1,   grp:"Invoice Scanning",  cite:"Industry avg: 6-20 min per invoice for manual data entry."},
+      {id:"autoMin",     label:"Time per invoice with CAM (min)",     unit:"min", val:1,   mn:0, mx:10,  st:0.5, grp:"Invoice Scanning",  cite:"Bramco/Samsara: AI scanning reduced processing to under 2 min per work order."},
+      {id:"adminRate",   label:"Burdened admin hourly cost ($)",      unit:"$",   val:35,  mn:20, mx:60, st:1,   grp:"Invoice Scanning",  cite:"Industry benchmark for admin support burdened rate."},
+      {id:"numAdmin",    label:"Admin / back-office staff",           unit:"",    val:150, mn:0, mx:500, st:5,   grp:"Other Admin Work",  cite:"Estimated at 1 per 75 powered + 1 per 150 other equipment."},
+      {id:"adminHrsPW",  label:"Admin hrs/week on manual tasks",      unit:"hrs", val:10,  mn:0, mx:40,  st:1,   grp:"Other Admin Work",  cite:"Garden City/Samsara: admin spent 2 full days/week on manual data entry."},
+      {id:"adminRedPct", label:"Reduction with automation (%)",       unit:"%",   val:25,  mn:0, mx:100, st:5,   grp:"Other Admin Work",  cite:"Conservative 25% based on Garden City and similar Samsara deployments."}
+    ],
+    gfml:{
+      "Invoice Scanning":function(s,e,f) {
+        var totalWO = (s.poweredAssets||0)*s.woPowered + (s.otherEquipment||0)*s.woOther;
+        var osPct = Math.max(0, 100-s.inHousePercent)/100;
+        var inv = Math.round(totalWO * osPct);
+        var saved = Math.max(0, s.manualMin - s.autoMin);
+        var val = inv * saved / 60 * s.adminRate;
+        return fN(inv) + " outsourced invoices x " + saved + " min saved x " + f(s.adminRate) + "/hr / 60 = <strong>" + f(Math.max(0,val)) + "</strong>";
+      },
+      "Other Admin Work":function(s,e,f) {
+        var val = s.numAdmin * s.adminHrsPW * 52 * (s.adminRedPct/100) * s.adminRate;
+        return s.numAdmin + " staff x " + s.adminHrsPW + " hrs/wk x 52 x " + s.adminRedPct + "% x " + f(s.adminRate) + "/hr = <strong>" + f(Math.max(0,val)) + "</strong>";
+      }
+    },
+    calc:function(s) {
+      var totalWO = (s.poweredAssets||0)*s.woPowered + (s.otherEquipment||0)*s.woOther;
+      var osPct = Math.max(0, 100-s.inHousePercent)/100;
+      var inv = Math.round(totalWO * osPct);
+      var invS = disabledGroups.has("Invoice Scanning") ? 0 : inv * Math.max(0, s.manualMin - s.autoMin) / 60 * s.adminRate;
+      var admS = disabledGroups.has("Other Admin Work") ? 0 : s.numAdmin * s.adminHrsPW * 52 * (s.adminRedPct/100) * s.adminRate;
+      return Math.max(0, invS + admS);
+    },
+    fml:function() { return ""; },
+    srcs:["Bramco/Samsara: invoice processing from 20 min to under 2 min.","Garden City Public Schools/Samsara: eliminated 2 full days/week of manual admin data entry."],
+    gsrcs:{
+      "Invoice Scanning":["Bramco/Samsara: AI scanning reduced per-invoice time from 20 min to under 2 min."],
+      "Other Admin Work":["Garden City/Samsara: eliminated 2 full days/week of manual entry."]
+    }
+  },
+  {
+    id:"retention", name:"Technician Retention", color:"#EC4899", on:false,
+    short:"Reduce costly technician turnover - second-order effect, off by default",
+    desc:"ODFL flagged this as a second order effect that should not be included in the primary ROI - agreed on call.",
+    params:[
+      {id:"turnPP",   label:"Turnover reduction with CAM (pp)", unit:"pp", val:10,    mn:0, mx:20,     st:1,    cite:"58% of technicians cite inadequate tools as a reason for leaving (Heavy Duty Journal)."},
+      {id:"replCost", label:"Cost per technician replaced ($)",  unit:"$",  val:40000, mn:0, mx:100000, st:1000, cite:"ATRI 2025: ~40% of annual burdened salary including recruiting, onboarding, and lost productivity."}
+    ],
+    calc:function(s) { return s.numTechs * (s.turnPP / 100) * s.replCost; },
+    fml:function(s,e,f) {
+      return s.numTechs + " techs x " + s.turnPP + "pp x " + f(s.replCost) + " = <strong>" + f(s.numTechs * (s.turnPP / 100) * s.replCost) + "</strong>";
+    },
+    srcs:["ODFL (Apr 2): second order effect on technician retention - excluded from primary case.","Heavy Duty Journal: 44% entry-level tech turnover."]
+  }
+];
+
+var SOURCES = [
+  {key:"ODFL (Apr 2, 2026)", text:"500 in-house techs, $350M R&M, 50% in-house, 11,000 powered, 50,000 trailers. Warranty ~$15M eligible, less than $2M recovered."},
+  {key:"Bramco / Samsara", text:"Invoice processing from 20 min to under 2 min. Warranty detection delivered 7x ROI in year one.", url:"https://www.samsara.com/customers/bramco"},
+  {key:"ATA TMC", text:"~$30/hr avg tech base pay, ~$45/hr burdened.", url:"https://tmc.trucking.org"},
+  {key:"ATRI 2024", text:"$0.198/mile R&M for Class 8 (~$19,800/asset/yr at 100K miles).", url:"https://truckingresearch.org"},
+  {key:"Heavy Duty Journal", text:"44% entry-level tech turnover. 58% cite inadequate tools as reason for leaving.", url:"https://heavydutyjournal.com"},
+  {key:"ATRI 2025", text:"$8,211 training wages + 357 hrs for new hires. ~40% of annual burdened salary to replace a tech.", url:"https://www.fleetmaintenance.com"}
+];
+
+var S = {};
+var expandedL = new Set();
+var disabledL = new Set();
+var disabledGroups = new Set();
+
+function initState() {
+  S.poweredAssets=11000; S.otherEquipment=50000; S.fleetType="heavy";
+  S.maintSpend=350000000; S.inHousePercent=50;
+  S.poweredLicQty=11000; S.poweredLicCost=15;
+  S.otherLicQty=50000; S.otherLicCost=10;
+  S.rampMonths=3; S.implHours=160; S.implRate=100;
+  LEVERS.forEach(function(l){ l.params.forEach(function(p){ S[p.id]=p.val; }); });
+  LEVERS.forEach(function(l){ if(!l.on) disabledL.add(l.id); });
+}
+
+function fN(n){ return Number(n).toLocaleString("en-US"); }
+function fC(n){ return "$"+Math.round(n).toLocaleString("en-US"); }
+function hasData(){ return S.poweredAssets>0 && !!S.fleetType && S.maintSpend>0 && S.inHousePercent>0; }
+function getEff(k){ return S[k]||0; }
+function contractVal(){ return ((S.poweredLicQty||0)*(S.poweredLicCost||0)+(S.otherLicQty||0)*(S.otherLicCost||0))*12; }
+function implCost(){ return (S.implHours||0)*(S.implRate||0); }
+
+function calcAll(){
+  var r={};
+  LEVERS.forEach(function(l){ r[l.id]=disabledL.has(l.id)?0:Math.max(0,l.calc(S,getEff,fC)); });
+  r.total=Object.values(r).reduce(function(a,b){return a+b;},0);
+  return r;
+}
+
+function toggleSection(id){ document.getElementById("toggle-"+id).classList.toggle("expanded"); }
+
+function buildFleet(){
+  var grid=document.getElementById("fleet-inputs-grid");
+  grid.innerHTML="";
+  INPUT_DEFS.forEach(function(def){
+    var div=document.createElement("div");
+    div.className="input-row-field has-value";
+    div.id="field-"+def.id;
+    if(def.sel){
+      var opts=FLEET_TYPES.map(function(o){return "<option value='"+o.value+"'"+(S.fleetType===o.value?" selected":"")+">"+o.label+"</option>";}).join("");
+      div.innerHTML="<label>"+def.label+"</label><div class='input-wrap'><select id='inp-"+def.id+"'>"+opts+"</select></div><div class='input-hint odfl'>"+def.note+"</div>";
+      grid.appendChild(div);
+      div.querySelector("select").addEventListener("change",function(e){S.fleetType=e.target.value;update();});
+      return;
+    }
+    var raw=S[def.id];
+    var disp=raw>0?Math.round(raw).toLocaleString("en-US"):"";
+    div.innerHTML="<label>"+def.label+"</label><div class='input-wrap'><input type='text' inputmode='decimal' id='inp-"+def.id+"' value='"+disp+"' placeholder='"+def.ph+"'></div><div class='input-hint odfl'>"+def.note+"</div>";
+    grid.appendChild(div);
+    var inp=div.querySelector("input");
+    inp.addEventListener("input",function(){S[def.id]=parseFloat(inp.value.replace(/[^0-9.]/g,""))||0;update();});
+    inp.addEventListener("blur",function(){if(S[def.id]>0)inp.value=Math.round(S[def.id]).toLocaleString("en-US");});
+    inp.addEventListener("focus",function(){if(S[def.id]>0)inp.value=S[def.id];});
+  });
+}
+
+function buildSavings(results){
+  var panel=document.getElementById("savings-panel");
+  var total=results.total||0;
+  var cv=contractVal(),ic=implCost(),ti=cv+ic;
+  var ramp=S.rampMonths||0;
+  var y1=total*(12-ramp)/12;
+  var roi=ti>0?total/ti:null;
+  var hd=hasData();
+  function fmt(v){return hd?fC(v):"-";}
+
+  var lines="";
+  LEVERS.forEach(function(l){
+    var excl=disabledL.has(l.id);
+    lines+="<div class='savings-line"+(excl?" savings-line--excluded":"")+"'><span class='savings-line-label'>"+l.name+(excl?" <span class='excluded-tag'>Off</span>":"")+"</span><span class='savings-line-amount'>"+(excl?"-":fmt(results[l.id]||0))+"</span></div>";
+  });
+
+  var roiHTML="";
+  if(hd&&roi!==null){
+    roiHTML="<div class='roi-section'><div class='roi-row'><span class='roi-label'>ROI</span><span class='roi-value'>"+roi.toFixed(1)+"x</span></div><div class='roi-sublabel'>Annual savings / total investment</div></div>";
+  }
+
+  var chartHTML="";
+  if(hd&&ti>0&&total>0){
+    var maxV=Math.max(total,ti);
+    var cP=ti/maxV*100,sP=total/maxV*100;
+    var nzl=LEVERS.filter(function(l){return (results[l.id]||0)>0&&!disabledL.has(l.id);});
+    var segs=nzl.slice().reverse().map(function(l){return "<div class='roi-bar-segment' style='height:"+((results[l.id]||0)/total*sP)+"%;background:"+l.color+"'></div>";}).join("");
+    var leg=nzl.map(function(l){return "<div class='roi-legend-item'><span class='roi-legend-dot' style='background:"+l.color+"'></span>"+l.name+"</div>";}).join("");
+    chartHTML="<div class='roi-chart'><div class='roi-chart-title'>Investment vs. Savings</div><div class='roi-chart-body'><div class='roi-chart-bars'><div class='roi-bar-col'><div class='roi-bar-wrap'><div class='roi-bar' style='height:"+cP+"%'><div class='roi-bar-segment' style='height:100%;background:#B4C6DB'></div></div></div><div class='roi-bar-label'>Cost</div></div><div class='roi-bar-col'><div class='roi-bar-wrap'><div class='roi-bar' style='height:"+sP+"%'>"+segs+"</div></div><div class='roi-bar-label'>Savings</div></div></div><div class='roi-chart-legend'>"+leg+"</div></div></div>";
+  }
+
+  var actionsHTML="<div class='results-actions'><button class='btn btn--primary' onclick='window.print()' "+(hd?"":"disabled")+">Export PDF</button><button class='btn btn--secondary' onclick='resetForm()'>Reset</button></div>";
+  if(hd){
+    actionsHTML+="<div class='results-actions'><button class='btn btn--pptx' onclick='openPptxGenerator()'>Build PowerPoint Presentation</button></div>";
+  }
+
+  panel.innerHTML="<p class='results-subtitle'>Annual USD - ODFL call inputs - Apr 2, 2026</p>"
+    +"<h5 class='group-title' style='margin-top:0'>Value Drivers</h5>"
+    +lines
+    +"<hr class='savings-divider'>"
+    +"<div class='savings-total-line'><span class='savings-total-label'>Total Annual Savings</span><span class='savings-total-amount'>"+fmt(total)+"</span></div>"
+    +(ramp>0&&hd&&total>0?"<div class='savings-cost-line'><span class='savings-cost-label'>Year 1 ("+ramp+"-mo ramp)</span><span class='savings-cost-amount'>"+fC(y1)+"</span></div>":"")
+    +(hd&&cv>0?"<div class='savings-cost-line'><span class='savings-cost-label'>Annual Contract Value</span><span class='savings-cost-amount'>"+fC(cv)+"</span></div>":"")
+    +(hd&&ic>0?"<div class='savings-cost-line'><span class='savings-cost-label'>Implementation (one-time)</span><span class='savings-cost-amount'>"+fC(ic)+"</span></div>":"")
+    +"<hr class='savings-divider'>"
+    +roiHTML+chartHTML
+    +actionsHTML;
+}
+
+function openPptxGenerator(){
+  var results=calcAll();
+  window._pptxVals={
+    v1:Math.round(results.techProductivity||0),
+    v2:Math.round(results.warranty||0),
+    v3:Math.round(results.vendorMgmt||0),
+    v4:Math.round(results.capitalPlanning||0),
+    v5:Math.round(results.sapAvoidance||0),
+    v6:Math.round(results.adminProd||0),
+    v7:Math.round(results.retention||0),
+    v8:Math.round(results.comebacks||0),
+    acv:Math.round(contractVal()),
+    impl:Math.round(implCost()),
+    total:Math.round(results.total||0),
+    vendorOvercharge: Math.round((getEff("maintSpend")*(Math.max(0,100-S.inHousePercent)/100))*(S.overchargePct/100)),
+    vendorRate:       Math.round((getEff("maintSpend")*(Math.max(0,100-S.inHousePercent)/100))*(S.ratePct/100))
+  };
+  var map={v1:"pm-v1",v2:"pm-v2",v3:"pm-v3",v4:"pm-v4",v5:"pm-v5",acv:"pm-acv"};
+  Object.keys(map).forEach(function(k){
+    var el=document.getElementById(map[k]);
+    if(el) el.value=Number(window._pptxVals[k]).toLocaleString("en-US");
+  });
+  var totEl=document.getElementById("pm-total-display");
+  if(totEl) totEl.textContent="Values from calculator — Total: "+fC(window._pptxVals.total);
+  document.getElementById("pptx-modal").style.display="flex";
+}
+
+function buildLevers(){
+  var container=document.getElementById("levers-container");
+  container.innerHTML="";
+  var results=calcAll();
+  LEVERS.forEach(function(lever){
+    var card=document.createElement("div");
+    card.className="lever-card"+(expandedL.has(lever.id)?" expanded":"")+(disabledL.has(lever.id)?" lever-disabled":"");
+    card.id="lever-"+lever.id;
+    var amount=results[lever.id]||0;
+    var isOff=disabledL.has(lever.id);
+    var pH="",curGrp=null,inGrp=false;
+    function closeGrp(){
+      pH+="</div>";
+      if(lever.gfml&&lever.gfml[curGrp]){
+        var gid="gf-"+lever.id+"-"+curGrp.replace(/[^a-zA-Z0-9]/g,"-").toLowerCase();
+        var gdis=disabledGroups.has(curGrp);
+        var gc=hasData()?lever.gfml[curGrp](S,getEff,fC):"<span style='color:#94a3b8;font-style:italic'>Complete fleet inputs to see calculation</span>";
+        pH+="<div class='group-formula"+(gdis?" sub-group-disabled":"")+"' id='"+gid+"'>"+gc+"</div>";
+        if(lever.gsrcs&&lever.gsrcs[curGrp]){
+          pH+="<ul class='lever-sources'>"+lever.gsrcs[curGrp].map(function(s){return "<li>"+s+"</li>";}).join("")+"</ul>";
+        }
+      }
+    }
+    lever.params.forEach(function(p){
+      if(p.grp&&p.grp!==curGrp){
+        if(inGrp)closeGrp();
+        curGrp=p.grp;
+        var gdis=disabledGroups.has(p.grp);
+        pH+="<div class='param-group-title"+(gdis?" sub-group-disabled-title":"")+"' data-group='"+p.grp+"'><span>"+p.grp+"</span>";
+        if(lever.tgroups)pH+="<label class='sub-group-switch' onclick='event.stopPropagation()'><input type='checkbox'"+(gdis?"":" checked")+" onchange='toggleGrp(\""+p.grp+"\",event)'><span class='sub-group-switch-track'></span></label>";
+        pH+="</div><div class='param-group-params"+(gdis?" sub-group-disabled":"")+"' data-group-params='"+p.grp+"'>";
+        inGrp=true;
+      } else if(!p.grp&&inGrp){closeGrp();curGrp=null;inGrp=false;}
+      var val=S[p.id];
+      var slMax=(p.unit==="$"&&p.val>50000)?Math.max(p.mx,val*1.5):p.mx;
+      var confirmBadge = p.confirmed
+        ? "<span style='display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:#00B140;flex-shrink:0;margin-left:4px;'><svg width='8' height='6' viewBox='0 0 8 6' fill='none'><path d='M1 3l2 2 4-4' stroke='#fff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg></span>"
+        : "";
+      pH+="<div class='param-row'><div class='param-label'>"+p.label+" <span class='cite-icon'>i<span class='cite-tooltip'>"+p.cite+"</span></span>"+confirmBadge+"</div>"
+        +"<input type='range' id='sl-"+p.id+"' min='"+p.mn+"' max='"+slMax+"' step='"+p.st+"' value='"+val+"'>"
+        +"<input type='text' class='param-value-input' id='pv-"+p.id+"' value='"+fmtP(val,p.unit)+"'>"
+        +"<span class='param-unit'>"+(p.unit==="$"?"":p.unit)+"</span></div>";
+    });
+    if(inGrp)closeGrp();
+    var showFml=!lever.gfml&&lever.fml;
+    var fmlContent=showFml&&hasData()?lever.fml(S,getEff,fC):"";
+    var tbdNote=!lever.on?"<div class='tbd-note'>Off by default - "+(lever.id==="retention"?"ODFL flagged as second-order effect on Apr 2 call.":"Not discussed in depth on Apr 2 call.")+" Toggle on above to include in total.</div>":"";
+    card.innerHTML="<div class='lever-header' onclick='toggleLever(\""+lever.id+"\")'>"
+      +"<label class='lever-switch' onclick='event.stopPropagation()'><input type='checkbox'"+(isOff?"":" checked")+" onchange='toggleLeverOn(\""+lever.id+"\",event)'><span class='lever-switch-track'></span></label>"
+      +"<div class='lever-info'><div class='lever-name'>"+lever.name+"</div><div class='lever-desc-short'>"+lever.short+"</div></div>"
+      +"<div class='lever-amount' id='amt-"+lever.id+"' style='color:"+lever.color+"'>"+(isOff?"Off":(hasData()?fC(amount):"-"))+"</div>"
+      +"<div class='lever-toggle'>&#9660;</div>"
+      +"</div>"
+      +"<div class='lever-body'><div class='lever-body-inner'>"
+      +tbdNote
+      +"<p class='lever-full-desc'>"+lever.desc+"</p>"
+      +"<div class='lever-params'>"+pH+"</div>"
+      +(showFml?"<div class='lever-formula' id='fml-"+lever.id+"'>"+(fmlContent||"<span style='color:#94a3b8;font-style:italic'>Complete fleet inputs above</span>")+"</div>":"")
+      +(lever.srcs&&lever.srcs.length?"<ul class='lever-sources'>"+lever.srcs.map(function(s){return "<li>"+s+"</li>";}).join("")+"</ul>":"")
+      +"</div></div>";
+    container.appendChild(card);
+    lever.params.forEach(function(p){
+      var sl=document.getElementById("sl-"+p.id);
+      var vi=document.getElementById("pv-"+p.id);
+      if(!sl||!vi)return;
+      sl.addEventListener("input",function(){var v=parseFloat(sl.value);S[p.id]=v;vi.value=fmtP(v,p.unit);update();});
+      vi.addEventListener("focus",function(){vi.value=S[p.id];vi.select();});
+      vi.addEventListener("blur",function(){
+        var v=parseFloat(vi.value.replace(/[^0-9.\-]/g,""));
+        if(isNaN(v))v=p.val;
+        var mx=(p.unit==="$"&&p.val>50000)?Math.max(p.mx,v):p.mx;
+        v=Math.max(p.mn,Math.min(mx,v));
+        S[p.id]=v;sl.value=v;vi.value=fmtP(v,p.unit);update();
+      });
+      vi.addEventListener("keydown",function(e){if(e.key==="Enter")vi.blur();});
+    });
+  });
+}
+
+function fmtP(val,unit){
+  if(unit==="$")return fC(val);
+  if(unit==="%"||unit==="pp")return val+unit;
+  if(unit==="x")return val+"x";
+  if(unit==="yrs")return val+" yrs";
+  if(unit==="min")return val+" min";
+  if(unit==="hrs")return val+" hrs";
+  if(val>=1000)return fN(val);
+  return val;
+}
+
+function toggleLever(id){if(expandedL.has(id))expandedL.delete(id);else expandedL.add(id);document.getElementById("lever-"+id).classList.toggle("expanded");}
+function toggleLeverOn(id,e){e.stopPropagation();if(disabledL.has(id))disabledL.delete(id);else disabledL.add(id);document.getElementById("lever-"+id).classList.toggle("lever-disabled",disabledL.has(id));update();}
+function toggleGrp(g,e){e.stopPropagation();if(disabledGroups.has(g))disabledGroups.delete(g);else disabledGroups.add(g);buildLevers();update();}
+
+function buildAssumptions(){
+  var c=document.getElementById("assumptions-inputs");
+  c.innerHTML="<h5 class='group-title'>Ramp &amp; Timing</h5>"
+    +"<div class='general-assumptions-grid'><div class='general-assumption-row'><label>Months to ramp up</label><select id='rampSel'>"
+    +[1,2,3,4,5,6,7,8,9,10,11,12].map(function(m){return "<option value='"+m+"'"+(m===S.rampMonths?" selected":"")+">"+m+"</option>";}).join("")
+    +"</select></div></div>"
+    +"<h5 class='group-title'>Implementation Cost</h5>"
+    +"<div class='general-assumptions-grid'>"
+    +"<div class='general-assumption-row'><label>IT hours for integration</label><input type='text' class='assumption-input' id='implH' value='"+S.implHours+"'></div>"
+    +"<div class='general-assumption-row'><label>IT hourly rate ($)</label><input type='text' class='assumption-input' id='implR' value='"+S.implRate+"'></div>"
+    +"</div>"
+    +"<div class='cost-total-row'><span class='cost-total-label'>Implementation Cost (one-time)</span><span class='cost-total-amount' id='implTot'>"+(implCost()>0?fC(implCost()):"-")+"</span></div>"
+    +"<h5 class='group-title'>Platform Pricing</h5>"
+    +"<div class='cost-table-row'><div class='cost-label'>Powered Equipment Licenses</div><input type='text' class='cost-input' id='cpQ' value='"+(S.poweredLicQty||"")+"'><input type='text' class='cost-input' id='cpC' value='"+S.poweredLicCost+"'></div>"
+    +"<div class='cost-table-row'><div class='cost-label'>Other Equipment Licenses</div><input type='text' class='cost-input' id='coQ' value='"+(S.otherLicQty||"")+"'><input type='text' class='cost-input' id='coC' value='"+S.otherLicCost+"'></div>"
+    +"<div class='cost-total-row'><span class='cost-total-label'>Annual Contract Value</span><span class='cost-total-amount' id='cvTot'>"+(contractVal()>0?fC(contractVal()):"-")+"</span></div>";
+  document.getElementById("rampSel").addEventListener("change",function(e){S.rampMonths=parseInt(e.target.value)||3;update();});
+  [["implH","implHours"],["implR","implRate"]].forEach(function(pr){
+    document.getElementById(pr[0]).addEventListener("input",function(e){S[pr[1]]=parseFloat(e.target.value.replace(/[^0-9.]/g,""))||0;document.getElementById("implTot").textContent=implCost()>0?fC(implCost()):"-";update();});
+  });
+  [["cpQ","poweredLicQty"],["cpC","poweredLicCost"],["coQ","otherLicQty"],["coC","otherLicCost"]].forEach(function(pr){
+    document.getElementById(pr[0]).addEventListener("input",function(e){S[pr[1]]=parseFloat(e.target.value.replace(/[^0-9.]/g,""))||0;document.getElementById("cvTot").textContent=contractVal()>0?fC(contractVal()):"-";update();});
+  });
+}
+
+function buildSources(){
+  var grid=document.getElementById("sources-grid");
+  SOURCES.forEach(function(s){
+    var d=document.createElement("div");d.className="source-item";
+    var lbl=s.url?"<a href='"+s.url+"' target='_blank' style='color:var(--blue);font-weight:600;'>"+s.key+"</a>":"<strong>"+s.key+"</strong>";
+    d.innerHTML=lbl+": "+s.text;grid.appendChild(d);
+  });
+}
+
+function update(){
+  var results=calcAll();
+  LEVERS.forEach(function(lever){
+    var el=document.getElementById("amt-"+lever.id);
+    if(el)el.textContent=disabledL.has(lever.id)?"Off":(hasData()?fC(results[lever.id]||0):"-");
+    var fEl=document.getElementById("fml-"+lever.id);
+    if(fEl&&lever.fml)fEl.innerHTML=hasData()?lever.fml(S,getEff,fC):"<span style='color:#94a3b8;font-style:italic'>Complete fleet inputs above</span>";
+    if(lever.gfml){
+      Object.keys(lever.gfml).forEach(function(g){
+        var gEl=document.getElementById("gf-"+lever.id+"-"+g.replace(/[^a-zA-Z0-9]/g,"-").toLowerCase());
+        if(gEl){gEl.innerHTML=hasData()?lever.gfml[g](S,getEff,fC):"<span style='color:#94a3b8;font-style:italic'>Complete fleet inputs above</span>";gEl.classList.toggle("sub-group-disabled",disabledGroups.has(g));}
+      });
+    }
+  });
+  buildSavings(results);
+}
+
+function resetForm(){expandedL.clear();disabledL.clear();disabledGroups.clear();initState();buildFleet();buildLevers();buildAssumptions();buildSavings(calcAll());}
+
+function runPptxGeneration(){
+  var btn=document.getElementById("pm-gen-btn");
+  var status=document.getElementById("pm-status");
+  btn.disabled=true; btn.textContent="Generating...";
+  status.style.display="none";
+
+  var vals=window._pptxVals||{};
+  var v1=vals.v1||0, v2=vals.v2||0, v3=vals.v3||0, v4=vals.v4||0, v5=vals.v5||0;
+  var vACV=vals.acv||0, vTotal=vals.total||0;
+  var modalACV=parseFloat((document.getElementById("pm-acv").value||"").replace(/[^0-9.]/g,""))||0;
+  if(modalACV>0) vACV=modalACV;
+
+  var roiX=vACV>0?(vTotal/vACV).toFixed(1):"N/A";
+  var payback=vACV>0&&vTotal>0?(vACV/vTotal*12).toFixed(1):"N/A";
+  var presenter=document.getElementById("pm-presenter").value||"Samsara";
+  var pDate=document.getElementById("pm-date").value||"April 2026";
+  var conf=document.getElementById("pm-conf").value;
+
+  var vendorOvercharge=vals.vendorOvercharge||Math.round(v3*0.6);
+  var vendorRate=vals.vendorRate||Math.round(v3*0.4);
+
+  if(typeof PptxGenJS==="undefined"){
+    status.style.display="block";status.style.background="#fef2f2";status.style.border="1px solid #fca5a5";status.style.color="#991b1b";
+    status.textContent="Library still loading - please wait a moment and try again.";
+    btn.disabled=false;btn.textContent="Generate & Download PowerPoint";return;
+  }
+
+  function fM(n){return "$"+(n/1000000).toFixed(1)+"M";}
+  function fMR(n){return "$"+Math.round(n/1000000*10)/10+"M";}
+
+  try{
+    var prs=new PptxGenJS();
+    prs.layout="LAYOUT_WIDE";
+    prs.author="Samsara";prs.company="Samsara Inc.";prs.title="ODFL CAM Business Case";
+    var NAVY="00263e",NAVY2="082a52",BLUE="0055f5",GREEN="00B140",WHITE="FFFFFF",ACCENT="a0c4e8",DGRAY="334155",MGRAY="64748b",BORDER="e2e8f0",LGRAY="f8fafc";
+    var CAT={capacity:"3B82F6",warranty:"10B981",vendor:"8B5CF6",capital:"F59E0B",sap:"94a3b8"};
+    function addFooter(s){
+      s.addShape(prs.ShapeType.rect,{x:0,y:7.1,w:13.33,h:0.4,fill:{color:NAVY2},line:{color:NAVY2}});
+      s.addText("Samsara Inc.  |  "+conf,{x:0.3,y:7.16,w:9,h:0.25,fontSize:7,color:ACCENT,fontFace:"Inter"});
+      s.addText("samsara.com",{x:10.5,y:7.16,w:2.5,h:0.25,fontSize:7,color:ACCENT,fontFace:"Inter",align:"right"});
+    }
+    function addHeader(s,title,sub,accent){
+      var BAR=sub?1.45:1.15;
+      s.addShape(prs.ShapeType.rect,{x:0,y:0,w:13.33,h:BAR,fill:{color:NAVY},line:{color:NAVY}});
+      s.addShape(prs.ShapeType.rect,{x:0,y:0,w:0.25,h:BAR,fill:{color:accent||BLUE},line:{color:accent||BLUE}});
+      s.addText("samsara",{x:0.38,y:0.1,w:2,h:0.32,fontSize:13,bold:true,color:WHITE,fontFace:"Inter"});
+      s.addText(title,{x:0.38,y:0.46,w:12.6,h:0.46,fontSize:20,bold:true,color:WHITE,fontFace:"Inter"});
+      if(sub)s.addText(sub,{x:0.38,y:0.96,w:12.6,h:0.34,fontSize:10,color:ACCENT,fontFace:"Inter"});
+      addFooter(s);
+      return BAR+0.18;
+    }
+    function mDark(s,x,y,w,h,label,val,sub,color){
+      s.addShape(prs.ShapeType.rect,{x:x,y:y,w:w,h:h,fill:{color:NAVY2},line:{color:color||BLUE,pt:1}});
+      s.addShape(prs.ShapeType.rect,{x:x,y:y,w:w,h:0.05,fill:{color:color||BLUE},line:{color:color||BLUE}});
+      s.addText(label,{x:x+0.14,y:y+0.1,w:w-0.28,h:0.26,fontSize:8,color:ACCENT,fontFace:"Inter",bold:true});
+      s.addText(val,{x:x+0.14,y:y+0.38,w:w-0.28,h:0.44,fontSize:20,bold:true,color:WHITE,fontFace:"Inter"});
+      if(sub)s.addText(sub,{x:x+0.14,y:y+0.82,w:w-0.28,h:0.22,fontSize:7.5,color:ACCENT,fontFace:"Inter"});
+    }
+    function bul(s,x,y,w,text,color,fs){
+      s.addShape("ellipse",{x:x,y:y+0.1,w:0.09,h:0.09,fill:{color:color||BLUE},line:{color:color||BLUE}});
+      s.addText(text,{x:x+0.2,y:y,w:w,h:0.32,fontSize:fs||10.5,color:DGRAY,fontFace:"Inter"});
+    }
+    // SLIDE 1
+    var s1=prs.addSlide();
+    s1.background={color:NAVY};
+    s1.addShape(prs.ShapeType.rect,{x:0,y:0,w:0.55,h:7.5,fill:{color:BLUE},line:{color:BLUE}});
+    s1.addText("samsara",{x:0.82,y:0.45,w:3,h:0.38,fontSize:17,bold:true,color:WHITE,fontFace:"Inter"});
+    s1.addText("Connected Asset Management",{x:0.82,y:0.88,w:7,h:0.28,fontSize:11,color:ACCENT,fontFace:"Inter"});
+    s1.addText("Building the Business Case",{x:0.82,y:1.55,w:9.8,h:0.62,fontSize:32,bold:true,color:WHITE,fontFace:"Inter"});
+    s1.addText("for Old Dominion Freight Line",{x:0.82,y:2.2,w:9.8,h:0.62,fontSize:32,color:ACCENT,fontFace:"Inter"});
+    s1.addShape(prs.ShapeType.rect,{x:0.82,y:3.0,w:4,h:0.04,fill:{color:BLUE},line:{color:BLUE}});
+    s1.addText("Prepared by: "+presenter,{x:0.82,y:3.18,w:7,h:0.3,fontSize:12,color:ACCENT,fontFace:"Inter"});
+    s1.addText(pDate,{x:0.82,y:3.52,w:7,h:0.3,fontSize:12,color:ACCENT,fontFace:"Inter"});
+    s1.addText(conf,{x:0.82,y:7.12,w:10,h:0.26,fontSize:7.5,color:"3a6090",fontFace:"Inter"});
+    s1.addShape(prs.ShapeType.rect,{x:8.8,y:4.1,w:4.0,h:2.6,fill:{color:"082a52"},line:{color:BLUE,pt:1.5}});
+    s1.addText("Projected Annual ROI",{x:8.95,y:4.2,w:3.7,h:0.28,fontSize:9.5,color:ACCENT,fontFace:"Inter",align:"center",bold:true});
+    s1.addText(roiX+"x",{x:8.95,y:4.52,w:3.7,h:0.88,fontSize:52,bold:true,color:WHITE,fontFace:"Inter",align:"center"});
+    s1.addText(fM(vTotal)+" annual savings",{x:8.95,y:5.52,w:3.7,h:0.28,fontSize:10,color:ACCENT,fontFace:"Inter",align:"center"});
+    s1.addText(payback+" month payback",{x:8.95,y:5.84,w:3.7,h:0.28,fontSize:10,color:"6aa0c8",fontFace:"Inter",align:"center"});
+    addFooter(s1);
+    // SLIDE 2
+    var s2=prs.addSlide();s2.background={color:WHITE};
+    var cy2=addHeader(s2,"Why Now","Q1 2026 business context",BLUE);
+    var ctxCards=[
+      {x:0.35,head:"Revenue/Day Down 3.3% YoY",body:"LTL tons per day fell 6.8% in February 2026. Cost-control environment makes maintenance efficiency gains compound immediately on the P&L.",ac:"ef4444"},
+      {x:4.60,head:"Active Fleet Right-Sizing Underway",body:"~1,000 tractors removed in 2025. Better maintenance data makes every defleet decision faster and more defensible.",ac:"f59e0b"},
+      {x:8.85,head:"Parts & Labor Costs Cited as Risk",body:"ODFL Q1 2026 filing flags parts supply and third-party labor as material risks. Both addressed by Samsara Warranty Recovery and Vendor Management modules.",ac:"8b5cf6"}
+    ];
+    ctxCards.forEach(function(c){
+      s2.addShape(prs.ShapeType.rect,{x:c.x,y:cy2+0.45,w:3.98,h:4.75,fill:{color:NAVY},line:{color:c.ac,pt:1}});
+      s2.addShape(prs.ShapeType.rect,{x:c.x,y:cy2+0.45,w:3.98,h:0.06,fill:{color:c.ac},line:{color:c.ac}});
+      s2.addText(c.head,{x:c.x+0.18,y:cy2+0.57,w:3.62,h:0.5,fontSize:12.5,bold:true,color:WHITE,fontFace:"Inter"});
+      s2.addText(c.body,{x:c.x+0.18,y:cy2+1.15,w:3.62,h:3.9,fontSize:10.5,color:ACCENT,fontFace:"Inter",valign:"top"});
+    });
+    // SLIDE 3
+    var s3=prs.addSlide();s3.background={color:WHITE};
+    var cy3=addHeader(s3,"Where Value Is Created","Five differentiated ROI categories",BLUE);
+    var cats3=[
+      {n:"01",label:"Resource & Capacity Planning",val:fM(v1),color:CAT.capacity,why:"Freed tech capacity buys down outsourced work at 3x premium."},
+      {n:"02",label:"Warranty Recovery",           val:fM(v2),color:CAT.warranty,why:"$15M annual opportunity. Less than $2M currently recovered."},
+      {n:"03",label:"Vendor Management",            val:fM(v3),color:CAT.vendor,  why:"AI invoice auditing and rate negotiation on $175M outsourced spend."},
+      {n:"04",label:"Avoidable Repeat Shop Visits", val:fM(vals.v8||0),color:"F97316", why:"Reduce comeback repairs with Smart Work Orders and consolidated history."},
+      {n:"05",label:"Capital Planning",             val:fM(v4),color:CAT.capital, why:"Fleet right-sizing via availability data. Fixed cost avoidance framing."},
+      {n:"06",label:"SAP Cost Avoidance",           val:fM(v5),color:CAT.sap,     why:"Displaces custom SAP maintenance module development and licensing."}
+    ];
+    cats3.forEach(function(c,i){
+      var ry=cy3+0.38+i*0.92;
+      s3.addShape(prs.ShapeType.rect,{x:0.35,y:ry,w:12.63,h:0.82,fill:{color:LGRAY},line:{color:BORDER,pt:0.75}});
+      s3.addShape(prs.ShapeType.rect,{x:0.35,y:ry,w:0.08,h:0.82,fill:{color:c.color},line:{color:c.color}});
+      s3.addText(c.n,{x:0.55,y:ry+0.08,w:0.45,h:0.28,fontSize:10,bold:true,color:"94a3b8",fontFace:"Inter"});
+      s3.addText(c.label,{x:1.08,y:ry+0.06,w:7.5,h:0.35,fontSize:13,bold:true,color:NAVY,fontFace:"Inter"});
+      s3.addText(c.why,{x:1.08,y:ry+0.44,w:8.8,h:0.28,fontSize:9.5,color:MGRAY,fontFace:"Inter"});
+      s3.addText(c.val,{x:10.5,y:ry+0.1,w:2.3,h:0.42,fontSize:20,bold:true,color:c.color,fontFace:"Inter",align:"right"});
+      s3.addText("per year",{x:10.5,y:ry+0.52,w:2.3,h:0.2,fontSize:8,color:"94a3b8",fontFace:"Inter",align:"right"});
+    });
+    // SLIDE 4-8 abbreviated for length - same structure
+    var s4=prs.addSlide();s4.background={color:WHITE};
+    var cy4=addHeader(s4,"Resource & Capacity Planning","Priority 1",CAT.capacity);
+    var mW4=3.06,mH4=1.08,mG4=0.12,mY4=cy4+0.62;
+    mDark(s4,0.35,mY4,mW4,mH4,"In-house technicians","500","ODFL confirmed",CAT.capacity);
+    mDark(s4,0.35+mW4+mG4,mY4,mW4,mH4,"Wrench time improvement","+10pp","Conservative target",CAT.capacity);
+    mDark(s4,0.35+2*(mW4+mG4),mY4,mW4,mH4,"Outsourced rate premium","3x","ODFL confirmed",CAT.capacity);
+    mDark(s4,0.35+3*(mW4+mG4),mY4,mW4,mH4,"Addressable outsourced","20%","Of total spend",CAT.capacity);
+    var pts4=["Digital work orders eliminate paperwork between repairs, freeing wrench time","10pp gain = ~104,000 hours freed fleet-wide across 500 technicians","Freed hours redirect to insource repairs from $135/hr vendors, saving $90/hr net","~30% of outsourced spend is un-addressable - value capped at 20% of total spend","Result: "+fM(v1)+" per year"];
+    pts4.forEach(function(b,i){bul(s4,0.45,cy4+0.62+mH4+0.32+i*0.42,12.3,b,CAT.capacity,10.5);});
+
+    var s5=prs.addSlide();s5.background={color:WHITE};
+    var cy5=addHeader(s5,"Warranty Recovery","Priority 2",CAT.warranty);
+    var mW5=4.07,mH5=1.08,mG5=0.12,mY5=cy5+0.58;
+    mDark(s5,0.35,mY5,mW5,mH5,"Annual warranty-eligible / yr",fM(15000000),"New truck + parts combined",CAT.warranty);
+    mDark(s5,0.35+mW5+mG5,mY5,mW5,mH5,"Currently recovered","Less than $2M","~14% capture rate",CAT.warranty);
+    mDark(s5,0.35+2*(mW5+mG5),mY5,mW5,mH5,"Target recovery with CAM","80%+","OEMs expect near-full payout",CAT.warranty);
+    s5.addText("Result: "+fM(v2)+"/yr  |  $8-12M realistic range confirmed by ODFL on call",{x:0.35,y:mY5+mH5+0.2,w:12.63,h:0.4,fontSize:12,bold:true,color:"166534",fontFace:"Inter"});
+
+    var s6=prs.addSlide();s6.background={color:WHITE};
+    var cy6=addHeader(s6,"Vendor Management","Priority 3",CAT.vendor);
+    var mW6=4.07,mH6=1.08,mG6=0.12,mY6=cy6+0.52;
+    mDark(s6,0.35,mY6,mW6,mH6,"Total outsourced spend / yr","$175M","50% of $350M R&M",CAT.vendor);
+    mDark(s6,0.35+mW6+mG6,mY6,mW6,mH6,"Invoice overcharge recovery",fM(vendorOvercharge),"~3% of outsourced spend",CAT.vendor);
+    mDark(s6,0.35+2*(mW6+mG6),mY6,mW6,mH6,"Rate negotiation savings",fM(vendorRate),"~2% rate reduction",CAT.vendor);
+    s6.addText("Combined Annual Value: "+fM(v3),{x:0.35,y:mY6+mH6+0.2,w:12.63,h:0.4,fontSize:12,bold:true,color:CAT.vendor,fontFace:"Inter"});
+
+    var s7=prs.addSlide();s7.background={color:WHITE};
+    var cy7=addHeader(s7,"Capital Planning","Priority 4",CAT.capital);
+    var mW7=3.06,mH7=1.08,mG7=0.12,mY7=cy7+0.62;
+    mDark(s7,0.35,mY7,mW7,mH7,"Current power availability","90%","Internal scorecard",CAT.capital);
+    mDark(s7,0.35+mW7+mG7,mY7,mW7,mH7,"Target with CAM","93%","Conservative; 95% aspirational",CAT.capital);
+    mDark(s7,0.35+2*(mW7+mG7),mY7,mW7,mH7,"Fixed cost per unit removed","$4K/yr","License, registration, PMs",CAT.capital);
+    mDark(s7,0.35+3*(mW7+mG7),mY7,mW7,mH7,"Units already removed","~1,000","Proven in 2025",CAT.capital);
+    var pts7=["ODFL has buffer stock - downtime costs carrying capacity, not revenue","90% to 93% on 11,000 power units = ~330 defleetable x $4K/yr = ~$1.3M","90% to 94% on 50,000 trailers = ~2,000 defleetable x $1.5K/yr = ~$3.0M","Q1 2026 volume contraction makes the defleet case stronger","Estimated Annual Value: "+fM(v4)];
+    pts7.forEach(function(b,i){bul(s7,0.45,cy7+0.62+mH7+0.32+i*0.42,12.3,b,CAT.capital,10.5);});
+
+    var s8=prs.addSlide();s8.background={color:WHITE};
+    var cy8=addHeader(s8,"SAP Conversion Cost Avoidance","Displaces planned SAP maintenance module",CAT.sap);
+    var mW8=4.07,mH8=1.08,mG8=0.12,mY8=cy8+0.62;
+    mDark(s8,0.35,mY8,mW8,mH8,"SAP custom module development","$1-3M","Industry benchmark",CAT.sap);
+    mDark(s8,0.35+mW8+mG8,mY8,mW8,mH8,"Annual SAP maintenance","$300K+/yr","~15-20% of dev cost",CAT.sap);
+    mDark(s8,0.35+2*(mW8+mG8),mY8,mW8,mH8,"Samsara displaces","100%","Of planned scope",CAT.sap);
+    s8.addText("Estimated Annual Value (amortized 5 yrs): "+fM(v5),{x:0.35,y:mY8+mH8+0.2,w:12.63,h:0.4,fontSize:12,bold:true,color:MGRAY,fontFace:"Inter"});
+
+    // SLIDE 9: ROI WATERFALL
+    var s9=prs.addSlide();s9.background={color:NAVY};
+    s9.addShape(prs.ShapeType.rect,{x:0,y:0,w:0.25,h:7.5,fill:{color:BLUE},line:{color:BLUE}});
+    s9.addText(fM(vTotal)+" in annual recurring benefits",{x:0.38,y:0.48,w:12.5,h:0.52,fontSize:24,bold:true,color:WHITE,fontFace:"Inter"});
+    s9.addText("Old Dominion Freight Line  |  Connected Asset Management  |  "+pDate,{x:0.38,y:1.02,w:12.5,h:0.26,fontSize:9.5,color:ACCENT,fontFace:"Inter"});
+    var CX=0.35,CY=1.38,CW=8.6,CH=5.35,maxV9=vTotal*1.15;
+    var cats9=[
+      {label:"Resource &\nCapacity",val:v1,color:CAT.capacity},
+      {label:"Warranty\nRecovery",val:v2,color:CAT.warranty},
+      {label:"Vendor\nMgmt",val:v3,color:CAT.vendor},
+      {label:"Repeat\nVisits",val:vals.v8||0,color:"F97316"},
+      {label:"Capital\nPlanning",val:v4,color:CAT.capital},
+      {label:"SAP\nAvoidance",val:v5,color:CAT.sap}
+    ];
+    var numBars=6,gapW=0.12,barW9=(CW-(numBars+1)*gapW)/numBars;
+    s9.addShape(prs.ShapeType.rect,{x:CX,y:CY+CH,w:CW,h:0.03,fill:{color:"2d5a8e"},line:{color:"2d5a8e"}});
+    cats9.forEach(function(cat,i){
+      var bH9=CH*(cat.val/maxV9);
+      var bx9=CX+(i*(barW9+gapW))+gapW;
+      s9.addShape(prs.ShapeType.rect,{x:bx9,y:CY+CH-bH9,w:barW9,h:bH9,fill:{color:cat.color},line:{color:cat.color}});
+      s9.addText(fMR(cat.val),{x:bx9,y:CY+CH-bH9-0.34,w:barW9,h:0.3,fontSize:10,bold:true,color:WHITE,fontFace:"Inter",align:"center"});
+      s9.addText(cat.label,{x:bx9,y:CY+CH+0.06,w:barW9,h:0.42,fontSize:8.5,color:ACCENT,fontFace:"Inter",align:"center"});
+    });
+    var totX9=CX+(5*(barW9+gapW))+gapW,totH9=CH*(vTotal/maxV9);
+    s9.addShape(prs.ShapeType.rect,{x:totX9,y:CY+CH-totH9,w:barW9,h:totH9,fill:{color:GREEN},line:{color:GREEN}});
+    s9.addText(fMR(vTotal),{x:totX9,y:CY+CH-totH9-0.34,w:barW9,h:0.3,fontSize:11,bold:true,color:WHITE,fontFace:"Inter",align:"center"});
+    s9.addText("Total\nSavings",{x:totX9,y:CY+CH+0.06,w:barW9,h:0.42,fontSize:8.5,color:"6ee7b7",fontFace:"Inter",align:"center"});
+    var PX9=9.3,PY9=1.38,PW9=3.65;
+    s9.addShape(prs.ShapeType.rect,{x:PX9,y:PY9,w:PW9,h:5.35,fill:{color:NAVY2},line:{color:BLUE,pt:1}});
+    s9.addText("Savings Breakdown",{x:PX9+0.18,y:PY9+0.12,w:PW9-0.36,h:0.3,fontSize:10,bold:true,color:ACCENT,fontFace:"Inter"});
+    cats9.forEach(function(cat,i){
+      var ry9=PY9+0.52+i*0.64;
+      s9.addShape("ellipse",{x:PX9+0.18,y:ry9+0.1,w:0.09,h:0.09,fill:{color:cat.color},line:{color:cat.color}});
+      s9.addText(cat.label.replace("\n"," "),{x:PX9+0.35,y:ry9,w:1.9,h:0.32,fontSize:9.5,color:ACCENT,fontFace:"Inter"});
+      s9.addText(fMR(cat.val),{x:PX9+2.2,y:ry9,w:1.27,h:0.32,fontSize:10,bold:true,color:cat.color,fontFace:"Inter",align:"right"});
+    });
+    var divY9=PY9+0.52+5*0.64;
+    s9.addText("Total",{x:PX9+0.18,y:divY9+0.08,w:1.5,h:0.34,fontSize:11,bold:true,color:WHITE,fontFace:"Inter"});
+    s9.addText(fMR(vTotal),{x:PX9+1.5,y:divY9+0.08,w:1.97,h:0.34,fontSize:13,bold:true,color:GREEN,fontFace:"Inter",align:"right"});
+    s9.addText("Annual ROI",{x:PX9+0.28,y:divY9+0.52,w:1.5,h:0.28,fontSize:9,color:ACCENT,fontFace:"Inter"});
+    s9.addText(roiX+"x",{x:PX9+1.5,y:divY9+0.48,w:1.85,h:0.38,fontSize:20,bold:true,color:WHITE,fontFace:"Inter",align:"right"});
+    addFooter(s9);
+
+    // SLIDE 10: APPENDIX
+    var s10=prs.addSlide();s10.background={color:WHITE};
+    var cy10=addHeader(s10,"Appendix - Methodology & Sources","All assumptions underpinning this analysis",MGRAY);
+    var rows10=[
+      {a:"Fleet - powered assets",b:"11,000 incl. switchers and forklifts (ODFL Apr 2 call)"},
+      {a:"Fleet - other equipment",b:"50,000 trailers and chassis (ODFL Apr 2 call)"},
+      {a:"Maintenance spend",b:"$350M R&M annually."},
+      {a:"In-house / outsourced split",b:"50% in-house / 50% outsourced. ODFL confirmed."},
+      {a:"Technician count and rate",b:"500 in-house techs at $45/hr burdened rate. ODFL confirmed."},
+      {a:"Outsourced labor premium",b:"3x in-house rate. ODFL confirmed."},
+      {a:"Warranty eligible",b:"~$15M/yr: $10M new truck + $3-5M parts"},
+      {a:"Warranty current recovery",b:"Less than $2M/yr (~14%). ODFL confirmed."},
+      {a:"Downtime / fleet framing",b:"Fixed cost avoidance, not revenue loss. $3,500-$5,000/unit/yr."},
+      {a:"SAP cost avoidance",b:"$1-3M development + $300K/yr maintenance (industry benchmark)."},
+      {a:"Sources",b:"ATRI 2024, Bramco/Samsara, ATA TMC, Heavy Duty Journal"}
+    ];
+    var rStart10=cy10+0.38,rH10=0.38;
+    rows10.forEach(function(r,i){
+      var ry10=rStart10+i*rH10;
+      s10.addShape(prs.ShapeType.rect,{x:0.35,y:ry10,w:12.63,h:rH10,fill:{color:i%2===0?LGRAY:WHITE},line:{color:BORDER,pt:0.5}});
+      s10.addText(r.a,{x:0.5,y:ry10+0.07,w:5.3,h:0.26,fontSize:9,bold:true,color:NAVY,fontFace:"Inter"});
+      s10.addText(r.b,{x:5.95,y:ry10+0.07,w:6.9,h:0.26,fontSize:9,color:DGRAY,fontFace:"Inter"});
+    });
+
+    prs.writeFile({fileName:"ODFL_Samsara_CAM_"+pDate.replace(/\s/g,"_")+".pptx"}).then(function(){
+      btn.disabled=false;btn.textContent="Generate & Download PowerPoint";
+      status.style.display="block";status.style.background="#f0fdf4";status.style.border="1px solid #86efac";status.style.color="#166534";
+      status.textContent="Done! Your PowerPoint has been downloaded.";
+    });
+  }catch(err){
+    btn.disabled=false;btn.textContent="Generate & Download PowerPoint";
+    status.style.display="block";status.style.background="#fef2f2";status.style.border="1px solid #fca5a5";status.style.color="#991b1b";
+    status.textContent="Error: "+err.message;
+    console.error(err);
+  }
+}
+
+function init(){initState();buildFleet();buildLevers();buildAssumptions();buildSources();buildSavings(calcAll());document.getElementById("toggle-fleet").classList.add("expanded");}
+init();
+</script>
+</body>
+</html>
